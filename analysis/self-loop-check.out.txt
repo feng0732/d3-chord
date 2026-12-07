@@ -1,0 +1,111 @@
+=== Probe 1: M* = [[2,1],[0,2]] with default chord() ===
+
+[M* default] chords (output order):
+  key=0-0 alias=true
+    source: i=0 v=2.000000000000 ang=[0.000000000000, 2.513274122872] width=2.513274122872
+    target: i=0 v=2.000000000000 ang=[0.000000000000, 2.513274122872] width=2.513274122872
+  key=0-1 alias=false
+    source: i=0 v=1.000000000000 ang=[2.513274122872, 3.769911184308] width=1.256637061436
+    target: i=1 v=0.000000000000 ang=[3.769911184308, 3.769911184308] width=0.000000000000
+  key=1-1 alias=true
+    source: i=1 v=2.000000000000 ang=[3.769911184308, 6.283185307180] width=2.513274122872
+    target: i=1 v=2.000000000000 ang=[3.769911184308, 6.283185307180] width=2.513274122872
+  groups:
+    G0: v=3.000000000000 ang=[0.000000000000, 3.769911184308] span=3.769911184308
+    G1: v=2.000000000000 ang=[3.769911184308, 6.283185307180] span=2.513274122872
+  -- group ledger --
+  G0: value=3.000000000000 rowSum=3.000000000000 OK | span=3.769911184308 expected=3.769911184308 OK
+  G1: value=2.000000000000 rowSum=2.000000000000 OK | span=2.513274122872 expected=2.513274122872 OK
+  sum(spans)=6.283185307180 expected=6.283185307180 OK
+  -- chord ledger --
+  keys actual=[0-0, 0-1, 1-1] expected=[0-0, 0-1, 1-1] OK
+  chord count=3 (expected 3)
+  self 0-0: source===target=true ep=[0.000000000000, 2.513274122872] width=2.513274122872 expected=2.513274122872 v=2.000000000000 OK
+  self 1-1: source===target=true ep=[3.769911184308, 6.283185307180] width=2.513274122872 expected=2.513274122872 v=2.000000000000 OK
+  -- wedge/span consistency --
+  G0: chord-wedge sum=3.769911184308 vs group span=3.769911184308 OK
+  G1: chord-wedge sum=2.513274122872 vs group span=2.513274122872 OK
+
+=== Probe 2: M1 = [[2,0],[1,2]] (reverse asymmetry) ===
+
+[M1 default] chords (output order):
+  key=0-0 alias=true
+    source: i=0 v=2.000000000000 ang=[0.000000000000, 2.513274122872] width=2.513274122872
+    target: i=0 v=2.000000000000 ang=[0.000000000000, 2.513274122872] width=2.513274122872
+  key=0-1 alias=false
+    source: i=1 v=1.000000000000 ang=[2.513274122872, 3.769911184308] width=1.256637061436
+    target: i=0 v=0.000000000000 ang=[2.513274122872, 2.513274122872] width=0.000000000000
+  key=1-1 alias=true
+    source: i=1 v=2.000000000000 ang=[3.769911184308, 6.283185307180] width=2.513274122872
+    target: i=1 v=2.000000000000 ang=[3.769911184308, 6.283185307180] width=2.513274122872
+  groups:
+    G0: v=2.000000000000 ang=[0.000000000000, 2.513274122872] span=2.513274122872
+    G1: v=3.000000000000 ang=[2.513274122872, 6.283185307180] span=3.769911184308
+  -- group ledger --
+  G0: value=2.000000000000 rowSum=2.000000000000 OK | span=2.513274122872 expected=2.513274122872 OK
+  G1: value=3.000000000000 rowSum=3.000000000000 OK | span=3.769911184308 expected=3.769911184308 OK
+  sum(spans)=6.283185307180 expected=6.283185307180 OK
+  -- chord ledger --
+  keys actual=[0-0, 0-1, 1-1] expected=[0-0, 0-1, 1-1] OK
+  chord count=3 (expected 3)
+  self 0-0: source===target=true ep=[0.000000000000, 2.513274122872] width=2.513274122872 expected=2.513274122872 v=2.000000000000 OK
+  self 1-1: source===target=true ep=[3.769911184308, 6.283185307180] width=2.513274122872 expected=2.513274122872 v=2.000000000000 OK
+  -- wedge/span consistency --
+  G0: chord-wedge sum=2.513274122872 vs group span=2.513274122872 OK
+  G1: chord-wedge sum=3.769911184308 vs group span=3.769911184308 OK
+
+=== Probe 3: MZ = [[0,1],[1,0]] (zero self-loops) ===
+
+[MZ default] chords (output order):
+  key=0-1 alias=false
+    source: i=0 v=1.000000000000 ang=[0.000000000000, 3.141592653590] width=3.141592653590
+    target: i=1 v=1.000000000000 ang=[3.141592653590, 6.283185307180] width=3.141592653590
+  groups:
+    G0: v=1.000000000000 ang=[0.000000000000, 3.141592653590] span=3.141592653590
+    G1: v=1.000000000000 ang=[3.141592653590, 6.283185307180] span=3.141592653590
+  -- group ledger --
+  G0: value=1.000000000000 rowSum=1.000000000000 OK | span=3.141592653590 expected=3.141592653590 OK
+  G1: value=1.000000000000 rowSum=1.000000000000 OK | span=3.141592653590 expected=3.141592653590 OK
+  sum(spans)=6.283185307180 expected=6.283185307180 OK
+  -- chord ledger --
+  keys actual=[0-1] expected=[0-1] OK
+  chord count=1 (expected 1)
+  -- wedge/span consistency --
+  G0: chord-wedge sum=3.141592653590 vs group span=3.141592653590 OK
+  G1: chord-wedge sum=3.141592653590 vs group span=3.141592653590 OK
+
+=== Probe 4: M0 = [[0,0],[0,0]] (all zero) ===
+  chord count=0; groups=[{"index":0,"startAngle":0,"endAngle":0,"value":0},{"index":1,"startAngle":0,"endAngle":0,"value":0}]
+  any NaN group angles: false
+
+=== Probe 5: chordDirected() on M* ===
+
+[M* directed] chords (output order):
+  key=0-0 alias=false
+    source: i=0 v=2.000000000000 ang=[1.256637061436, 2.513274122872] width=1.256637061436
+    target: i=0 v=2.000000000000 ang=[0.000000000000, 1.256637061436] width=1.256637061436
+  key=0-1 alias=false
+    source: i=0 v=1.000000000000 ang=[2.513274122872, 3.141592653590] width=0.628318530718
+    target: i=1 v=1.000000000000 ang=[4.398229715026, 5.026548245744] width=0.628318530718
+  key=1-1 alias=false
+    source: i=1 v=2.000000000000 ang=[5.026548245744, 6.283185307180] width=1.256637061436
+    target: i=1 v=2.000000000000 ang=[3.141592653590, 4.398229715026] width=1.256637061436
+  groups:
+    G0: v=5.000000000000 ang=[0.000000000000, 3.141592653590] span=3.141592653590
+    G1: v=5.000000000000 ang=[3.141592653590, 6.283185307180] span=3.141592653590
+
+=== Probe 6: ribbon() path strings (radius=100, padAngle=0) ===
+  key=0-0 d=M6.123233995736766e-15,-100A100,100,0,0,1,58.778525229247315,80.90169943749474Q0,0,6.123233995736766e-15,-100Z
+  key=0-1 d=M58.778525229247315,80.90169943749474A100,100,0,0,1,-58.7785252292473,80.90169943749474Q0,0,-58.7785252292473,80.90169943749474Q0,0,58.778525229247315,80.90169943749474Z
+  key=1-1 d=M-58.7785252292473,80.90169943749474A100,100,0,0,1,-1.8369701987210297e-14,-100Q0,0,-58.7785252292473,80.90169943749474Z
+
+=== Discriminator on M* ===
+Mutant A (drop self chords):
+  group ledger  -> PASS (groups untouched: totals + spans correct)
+  chord ledger  -> FAIL; keys=[0-1] vs expected=[0-0, 0-1, 1-1]
+Mutant B (group span excludes diagonal):
+  chord ledger  -> PASS (chord set/attribution/angles unchanged)
+  group ledger  -> FAIL; bad spans=[1.256637061436, 0.000000000000] vs correct=[3.769911184308, 2.513274122872]
+  consistency   -> FAIL; chord wedges=[3.769911184308, 2.513274122872] vs declared spans=[1.256637061436, 0.000000000000]
+
+ALL ASSERTIONS PASSED
